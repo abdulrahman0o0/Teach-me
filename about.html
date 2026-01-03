@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دەربارەی ئێمە - فێربوونی ئۆنلاین</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+      
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+        
+        body {
+            background: var(--light);
+            color: var(--dark);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+        
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .hero-about {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 100px 0 60px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-about h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-about p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 3rem;
+        }
+        
+        .story-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .story-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .story-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #64748b;
+        }
+        
+        .value-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .value-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .value-card p {
+            color: #64748b;
+            line-height: 1.7;
+        }
+        
+        .team-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .team-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .team-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-card .role {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .team-card p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-custom {
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap"></i> فێربوونی ئۆنلاین
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">سەرەکی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">دەربارەی ئێمە</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#courses">کۆرسەکان</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">چوونەژوورەوە</a></li>
+                    <li class="nav-item"><a class="nav-link" href="register.html">تۆمارکردن</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <section class="hero-about">
+        <div class="container hero-content">
+            <h1>دەربارەی ئێمە</h1>
+            <p>ئێمە باوەڕمان بە هێزی پەروەردە هەیە بۆ گۆڕینی ژیان</p>
+        </div>
+    </section>
+
+   
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">چیرۆکی ئێمە</h2>
+                <p class="section-subtitle">گەشتی ئێمە بۆ باشترکردنی پەروەردە</p>
+            </div>
+            
+            <div class="story-card">
+                <h3><i class="fas fa-lightbulb"></i> دەستپێکی ئێمە</h3>
+                <p>لە ساڵی ٢٠٢٠دا، کۆمەڵێک لە پەروەردەکاران و تەکنەلۆژیستەکان کۆبوونەوە بە ئامانجێکی هاوبەش: دروستکردنی پلاتفۆرمێک کە فێربوون بۆ هەمووان ئاسانتر بکات. ئێمە بینیمان کە چەندین کەس لە دەرفەتی فێربوونی کوالێتی بەرز بێبەش بوون بەهۆی کۆسپ و بەربەستەکانەوە.</p>
+            </div>
+
+            <div class="story-card">
+                <h3><i class="fas fa-rocket"></i> ئامانجی ئێمە</h3>
+                <p>ئامانجی ئێمە ئەوەیە کە پەروەردەی کوالێتی بەرز بگەیەنین بە هەموو کەسێک، لە هەر شوێنێک، لە هەر کاتێک. ئێمە باوەڕمان بە هێزی تەکنەلۆژیا هەیە بۆ سڕینەوەی سنوورەکان و دروستکردنی دەرفەتی یەکسان بۆ هەموو فێرخوازێک.</p>
+            </div>
+
+        </div>
+    </section>
+
+   
+    <section class="section" style="background: #f1f5f9;">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">بەهاکانی ئێمە</h2>
+                <p class="section-subtitle">ئەو پرەنسیپانەی ئێمە بە پێیان کاردەکەین</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>خۆشەویستی بۆ فێربوون</h3>
+                        <p>ئێمە باوەڕمان بە هێزی فێربوونی بەردەوام هەیە و هەوڵدەدەین ئەم خۆشەویستیە لە دڵی هەموو قوتابییەکدا زیندوو بکەینەوە</p>
+                    </div>
+                </div>
+               
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>کوالێتی</h3>
+                        <p>پێشکەشکردنی باشترین ناوەڕۆکی فێرکاری و ئەزموونی فێربوون بۆ هەموو قوتابیانمان</p>
+                    </div>
+                </div>
+               
+                <div class="col-md-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>پشتگیری</h3>
+                        <p>پێشکەشکردنی یارمەتی و پشتگیری بەردەوام بۆ سەرکەوتنی هەموو قوتابیانمان</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="section team-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title" style="color: white;">تیمی ئێمە</h2>
+                <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">کەسانێک کە ئەم خەونە دەکەن بە ڕاستی</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4>عبدالرحمن ڕەمەزان</h4>
+                        <div class="role">دامەزرێنەر و بەڕێوەبەر</div>
+                        <p>3 ساڵ ئەزموون لە بواری  تەکنەلۆژیا</p>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="team-card">
+                         <div class="team-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <h4>ئاڤێستا عبداللە</h4>
+                        <div class="role"></div>
+                        <p>گەشەپێدەری وێبسایتەکە</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>یوسف ڕێبوار</h4>
+                        <div class="role"></div>
+                        <p>کاری دیزاینی وێبسایتەکە</p>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>ڕێنوار زانیار</h4>
+                        <div class="role"></div>
+                        <p>گەشەپێدەری تەکنیکی</p>
+                    </div>
+                </div>
+                 <div class="col-md-4">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h4>لارا ستار</h4>
+                        <div class="role"></div>
+                        <p>تێکست و چالاکی گشتی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>ئامادەیت بۆ یەکگرتن لەگەڵ ئێمە؟</h2>
+            <p class="lead mb-4">دەست بکە بە گەشتی فێربوونەکەت ئەمڕۆ</p>
+            <a href="register.html" class="btn-custom btn-white">تۆمارکردن ئێستا</a>
+        </div>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

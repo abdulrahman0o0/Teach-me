@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تۆمارکردن - فێربوونی ئۆنلاین</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+       
+        
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --accent: #ec4899;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+     
+      
+        
+        .register-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+    
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+        
+        .terms-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            margin-top: 2px;
+        }
+        
+        .terms-check a {
+            color: #f5576c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+     
+        
+        .back-home {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            z-index: 2;
+        }
+        
+        .btn-back {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: rgb(14, 153, 172);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            
+        }
+        
+        
+        
+       
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-home">
+        <span class="btn-back">
+            <i class="fas fa-arrow-right"></i>
+            گەڕانەوە بۆ سەرەکی
+        </span>
+    </a>
+
+    <div class="register-container">
+        <div class="register-card">
+            <div class="logo-section">
+                
+                <h2>ئەکاونتی نوێ دروستبکە</h2>
+                <p>بەشداری لە کۆمەڵگەی فێرخوازانمان بکە</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-row">
+                    <div>
+                        <label class="form-label">ناوی یەکەم</label>
+                        <input type="text" class="form-control" placeholder="ناوی یەکەم" required>
+                    </div>
+                    <div>
+                        <label class="form-label">ناوی دووەم</label>
+                        <input type="text" class="form-control" placeholder="ناوی دووەم" required>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">ئیمەیڵ</label>
+                    <input type="email" class="form-control" placeholder="example@email.com" required>
+                </div>
+
+
+
+                <div>
+                    <label class="form-label">ژمارەی مۆبایل</label>
+                    <input type="tel" class="form-control" placeholder="+964" required>
+                </div>
+
+
+
+                <div>
+                    <label class="form-label">وشەی نهێنی</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" class="form-control" placeholder="وشەی نهێنیەکەت دروستبکە" required style="padding-left: 50px;" >
+                    </div>
+                </div>
+
+                <div>
+                    <label class="form-label">دووبارەکردنەوەی وشەی نهێنی</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="وشەی نهێنی دووبارە بکەرەوە" required style="padding-left: 50px;">
+                    </div>
+                </div>
+
+                <div class="terms-check">
+                    <input type="checkbox" id="terms" required>
+                    <label for="terms">
+                        من ڕازیم بە <a href="#">مەرجەکان و یاساکان</a> و <a href="#">سیاسەتی تایبەتێتی</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-register">تۆمارکردن</button>
+            </form>
+
+           
+
+            <div class="login-link">
+                پێشتر ئەکاونتت هەیە؟ <a href="login.html">چوونەژوورەوە</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+       
+        
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('وشەی نهێنیەکان وەک یەک نین!');
+                return;
+            }
+            
+            alert('بەخێربێیت! ئەکاونتەکەت بە سەرکەوتوویی دروستکرا. ئەم فۆرمە تەنها بۆ نیشاندانە.');
+        });
+    </script>
+</body>
+</html>
